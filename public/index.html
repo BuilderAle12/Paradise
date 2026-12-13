@@ -1,1 +1,70 @@
-
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sport Bar Paradise</title>
+  <meta name="description" content="Sport Bar Paradise: alitas, papas y más en un ambiente moderno.">
+  <meta property="og:title" content="Sport Bar Paradise">
+  <meta property="og:description" content="Alitas, papas y más en un ambiente moderno.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0e1311">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/gallery.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div id="site">
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="logo" href="#inicio">SPORT BAR PARADISE</a>
+        <nav aria-label="Principal">
+          <a href="#menu">Menú</a>
+          <a id="nav-galeria" href="#galeria" hidden>Galería</a>
+          <a id="nav-nosotros" href="#nosotros" hidden>Nosotros</a>
+          <a id="nav-info" href="#info" hidden>Información</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="inicio" class="hero">
+        <div class="wrap">
+          <h1 id="hero-title">Sport Bar Paradise</h1>
+          <p id="hero-text" hidden></p>
+          <a class="btn primary" href="#menu">Ver el menú</a>
+        </div>
+      </section>
+      <section id="menu" class="section wrap">
+        <h2>Menú</h2>
+        <div id="menu-filters" class="filters" role="group" aria-label="Categorías"></div>
+        <p id="menu-status" role="status" aria-live="polite">Cargando…</p>
+        <noscript><p>Activa JavaScript para ver el menú.</p></noscript>
+        <ul id="menu-list" class="cards"></ul>
+      </section>
+      <section id="galeria" class="section wrap" hidden>
+        <h2>Galería</h2>
+        <ul id="gallery-list" class="gallery"></ul>
+      </section>
+      <section id="nosotros" class="section wrap" hidden>
+        <h2>Nosotros</h2>
+        <p id="about-text" class="prose"></p>
+      </section>
+      <section id="info" class="section wrap" hidden>
+        <h2>Información</h2>
+        <dl id="info-list" class="info"></dl>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap"><p>© <span id="year"></span> Sport Bar Paradise</p></div>
+    </footer>
+  </div>
+  <div id="admin" hidden></div>
+  <script type="module" src="/js/boot.js"></script>
+</body>
+</html>

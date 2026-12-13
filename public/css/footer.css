@@ -1,2 +1,4 @@
-.site-footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+.site-footer{margin-top:clamp(3rem,8vw,6rem);border-top:1px solid var(--line);background:#080d0b;padding:2.5rem 0;color:var(--muted);font-size:.9rem}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+.site-footer .logo{color:var(--cream)}
 .site-footer p{margin:0}

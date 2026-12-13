@@ -1,2 +1,5 @@
-.gallery{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr))}
-.gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense}
+.gallery li{overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.gallery img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.gallery li:hover img{transform:scale(1.05)}
+@media (min-width:48rem){.gallery{grid-template-columns:repeat(4,1fr)}.gallery li:first-child{grid-column:span 2;grid-row:span 2}}

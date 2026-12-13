@@ -1,0 +1,4 @@
+.hero{padding:5rem 0 4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121a17,var(--ink))}
+.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);max-width:14ch}
+.hero p{max-width:34rem;margin:1.25rem 0 0;font-size:1.1rem;color:#d8d3c8}
+.hero .btn{margin-top:2rem}

@@ -1,0 +1,15 @@
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:.35rem 1rem;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card img,.card .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1d2723}
+.card-body{padding:1rem}
+.card-head{display:flex;justify-content:space-between;gap:.75rem;align-items:baseline}
+.card h3{font-size:1.2rem}
+.price{color:var(--brass);white-space:nowrap}
+.card p{margin:.5rem 0 0;color:var(--muted);font-size:.92rem}
+#menu-status{color:var(--muted)}
+.info{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:0}
+.info dt{color:var(--brass);font-size:.9rem}
+.info dd{margin:0;white-space:pre-line}

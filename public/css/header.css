@@ -1,0 +1,6 @@
+.site-header{position:sticky;top:0;z-index:10;background:rgba(14,19,17,.96);border-bottom:1px solid var(--line)}
+.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.9rem;padding-bottom:.9rem;flex-wrap:wrap}
+.logo{font-family:var(--display);letter-spacing:.2em;text-decoration:none;font-size:1.05rem}
+.site-header nav{display:flex;gap:1.25rem;font-size:.95rem}
+.site-header nav a{text-decoration:none;color:var(--muted)}
+.site-header nav a:hover{color:var(--brass)}

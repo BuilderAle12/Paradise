@@ -5,7 +5,7 @@ import { renderProducts } from "./products.js";
 import { renderContent } from "./content.js";
 
 const root = document.getElementById("admin");
-const TABS = [["resumen", "Resumen"], ["productos", "Productos"], ["contenido", "Contenido"], ["config", "Configuración"]];
+const TABS = [["resumen", "Resumen"], ["productos", "Productos"], ["contenido", "Contenido"], ["config", "Ajustes"]];
 
 export function start() {
   root.hidden = false;
@@ -91,7 +91,7 @@ async function showPanel() {
   }
 
   root.replaceChildren(
-    h("h1", {}, "Panel · Sport Bar Paradise"), nav, body,
+    h("header", { class: "a-head" }, h("div", {}, h("p", { class: "brand" }, "SPORT BAR PARADISE"), h("h1", {}, "Panel de administración")), h("a", { class: "btn", href: "/", target: "_blank", rel: "noopener" }, "Ver sitio")), nav, body,
     h("div", { class: "savebar" }, status, h("div", { class: "row" }, reloadBtn, saveBtn)),
   );
   bar();
@@ -104,9 +104,9 @@ function summary(d) {
   return h("div", {},
     h("dl", { class: "stats" },
       ...[["Total", d.products.length], ["Publicados", pub], ["Ocultos", d.products.length - pub]].map(([l, n]) => h("div", {}, h("dd", {}, n), h("dt", {}, l)))),
-    h("h2", {}, "Últimas modificaciones"),
+    h("h2", { class: "panel-title" }, "Últimas modificaciones"),
     recent.length
-      ? h("ul", {}, ...recent.map((p) => h("li", {}, `${p.name} — ${new Date(p.updatedAt).toLocaleString("es")}`)))
+      ? h("ul", { class: "recent" }, ...recent.map((p) => h("li", {}, h("span", {}, p.name), h("time", {}, new Date(p.updatedAt).toLocaleString("es")))))
       : h("p", { class: "status" }, "Aún no hay modificaciones."),
   );
 }

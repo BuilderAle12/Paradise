@@ -21,5 +21,5 @@ export function renderLogin(onOk) {
       }
     },
   }, field("Contraseña", pw), err, btn);
-  return h("main", { class: "login-wrap" }, h("h1", {}, "Acceso al panel"), form);
+  return h("main", { class: "login-wrap" }, h("div", { class: "login-card" }, h("p", { class: "brand" }, "SPORT BAR PARADISE"), h("h1", {}, "Panel de administración"), h("p", { class: "status" }, "Ingresa tu contraseña para continuar."), form));
 }

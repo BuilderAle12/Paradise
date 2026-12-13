@@ -37,7 +37,7 @@ function render() {
   toggle("nosotros", c.showAbout && Boolean(c.about));
 
   const rows = [["Dirección", c.address], ["Teléfono", c.phone], ["Horario", c.hours]].filter((r) => r[1]);
-  $("info-list").replaceChildren(...rows.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+  $("info-list").replaceChildren(...rows.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v))));
   toggle("info", c.showInfo && rows.length > 0);
 
   $("gallery-list").replaceChildren(
@@ -65,7 +65,7 @@ function card(p) {
   return h("li", { class: "card" },
     p.image
       ? h("img", { src: `/img/${p.image}`, alt: p.name, loading: "lazy", decoding: "async", width: 640, height: 480 })
-      : h("div", { class: "ph", "aria-hidden": "true" }),
+      : h("div", { class: "ph", "aria-hidden": "true" }, h("span", {}, p.name.charAt(0).toUpperCase())),
     h("div", { class: "card-body" },
       h("div", { class: "card-head" }, h("h3", {}, p.name), p.price ? h("span", { class: "price" }, p.price) : null),
       p.description ? h("p", {}, p.description) : null,

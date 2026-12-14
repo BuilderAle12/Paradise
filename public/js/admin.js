@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
-const PAGES = { '': ['Resumen', []], contenido: ['Contenido', ['brand', 'hero', 'about', 'sports', 'menuTitle']], gastronomia: ['Gastronomía', ['categories', 'dishes']], galeria: ['Galería', ['gallery']], eventos: ['Eventos', ['events']], contacto: ['Contacto', ['info']], configuracion: ['Configuración', ['seo', 'visible']] };
-const NAMES = { eyebrow: 'Antetítulo', words: 'Palabras rotativas (separadas por comas)', video: 'Video de fondo (enlace .m3u8 o .mp4)', brand: 'Nombre comercial', hero: 'Portada', about: 'Nosotros', sports: 'Deportes', menuTitle: 'Título de gastronomía', categories: 'Categorías', category: 'Categoría', dishes: 'Platillos', gallery: 'Fotografías', events: 'Eventos', info: 'Información del negocio', seo: 'SEO y favicon', visible: 'Secciones visibles', title: 'Título', text: 'Texto', image: 'Imagen', button: 'Botón 1', link: 'Enlace 1', button2: 'Botón 2', link2: 'Enlace 2', name: 'Nombre', description: 'Descripción', price: 'Precio', published: 'Publicado', caption: 'Descripción', date: 'Fecha', address: 'Dirección', hours: 'Horarios', phone: 'Teléfono', email: 'Correo', favicon: 'Favicon', menu: 'Gastronomía', contact: 'Contacto' };
+const PAGES = { '': ['Resumen', []], contenido: ['Contenido', ['brand', 'background', 'hero', 'about', 'sports', 'menuTitle']], gastronomia: ['Gastronomía', ['categories', 'dishes']], galeria: ['Galería', ['gallery']], eventos: ['Eventos', ['events']], contacto: ['Contacto', ['info']], configuracion: ['Configuración', ['seo', 'visible']] };
+const NAMES = { background: 'Imagen de fondo de la web', eyebrow: 'Antetítulo', words: 'Palabras rotativas (separadas por comas)', video: 'Video de fondo (enlace .m3u8 o .mp4)', brand: 'Nombre comercial', hero: 'Portada', about: 'Nosotros', sports: 'Deportes', menuTitle: 'Título de gastronomía', categories: 'Categorías', category: 'Categoría', dishes: 'Platillos', gallery: 'Fotografías', events: 'Eventos', info: 'Información del negocio', seo: 'SEO y favicon', visible: 'Secciones visibles', title: 'Título', text: 'Texto', image: 'Imagen', button: 'Botón 1', link: 'Enlace 1', button2: 'Botón 2', link2: 'Enlace 2', name: 'Nombre', description: 'Descripción', price: 'Precio', published: 'Publicado', caption: 'Descripción', date: 'Fecha', address: 'Dirección', hours: 'Horarios', phone: 'Teléfono', email: 'Correo', favicon: 'Favicon', menu: 'Gastronomía', contact: 'Contacto' };
 let data, items, messages, dirty = false;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const note = t => $('#note').textContent = $('#state').textContent = t;
@@ -22,7 +22,7 @@ async function upload(file) {
 function field(obj, k, list) {
   const v = obj[k], label = el('label', {}, NAMES[k] || k);
   if (typeof v === 'boolean') { label.prepend(el('input', { type: 'checkbox', checked: v, onchange: ev => { obj[k] = ev.target.checked; change(); } })); return label; }
-  if (k === 'image' || k === 'favicon') {
+  if (['image', 'favicon', 'background'].includes(k)) {
     label.append(v ? el('img', { src: v, alt: '' }) : '', el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', onchange: async ev => {
       try { note('Subiendo imagen…'); obj[k] = await upload(ev.target.files[0]); render(); change(); } catch (e) { note(e.message); }
     } }), v ? button('Quitar imagen', () => { obj[k] = ''; render(); change(); }) : '');

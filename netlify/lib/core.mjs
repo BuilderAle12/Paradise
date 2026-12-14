@@ -1,15 +1,15 @@
-import { createHmac, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
-export const ITEMS = { categories: { name: '' }, dishes: { name: '', category: '', description: '', price: '', image: '', published: false }, gallery: { image: '', caption: '' }, events: { title: '', date: '', description: '', image: '', published: false } };
+import { createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
+export const ITEMS = { promos: { title: '', description: '', price: '', date: '', image: '', published: false }, facilities: { name: '', description: '', image: '' }, categories: { name: '' }, dishes: { name: '', category: '', description: '', price: '', image: '', published: false }, gallery: { image: '', caption: '' }, events: { title: '', date: '', description: '', image: '', published: false } };
 export const DEFAULTS = {
   version: 0, brand: 'SPORT BAR PARADISE',
   hero: { eyebrow: 'Restaurante y sport bar', words: 'Comida, Deporte, Ambiente', video: 'https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8', title: 'SPORT BAR PARADISE', text: 'Buena comida y el mejor ambiente deportivo.', image: '/images/hero.webp', button: 'Ver gastronomía', link: '#gastronomia', button2: 'Próximos eventos', link2: '#eventos' },
   about: { title: 'Nosotros', text: 'Escribe aquí la historia del establecimiento.', image: '/images/room.webp' },
   menuTitle: 'Gastronomía', background: '/images/fondo.jpg',
   sports: { title: 'Experiencia deportiva', text: 'Describe las transmisiones, espacios y servicios disponibles.', image: '/images/room.webp' },
-  categories: [], dishes: [], gallery: [], events: [],
-  info: { address: '', hours: '', phone: '', email: '', instagram: '', facebook: '' },
+  categories: [], dishes: [], gallery: [], events: [], promos: [], facilities: [],
+  info: { address: '', hours: '', phone: '', whatsapp: '', email: '', instagram: '', facebook: '' },
   seo: { title: 'SPORT BAR PARADISE', description: 'Restaurante y sport bar.', favicon: '' },
-  visible: { about: true, menu: true, sports: true, events: true, gallery: true, contact: true }
+  visible: { promos: true, facilities: true, about: true, menu: true, sports: true, events: true, gallery: true, contact: true }
 };
 const URLS = ['background', 'video', 'image', 'favicon', 'link', 'link2', 'instagram', 'facebook'];
 function clean(v, t, key) {
@@ -21,7 +21,7 @@ function clean(v, t, key) {
   return URLS.includes(key) && !/^($|https:\/\/|\/(?!\/)|#|tel:|mailto:)/.test(s) ? '' : s;
 }
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'cache-control': 'no-store', ...headers } });
-const load = async store => { const s = await store.get('content', { type: 'json' }); const d = structuredClone(DEFAULTS); return s ? { ...d, ...s, hero: { ...d.hero, ...s.hero } } : d; };
+const load = async store => { const s = await store.get('content', { type: 'json' }); const d = structuredClone(DEFAULTS); return s ? { ...d, ...s, hero: { ...d.hero, ...s.hero }, info: { ...d.info, ...s.info }, visible: { ...d.visible, ...s.visible } } : d; };
 const sign = (s, key) => createHmac('sha256', key).update(s).digest('base64url');
 const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 function checkPassword(password, stored) {
@@ -36,10 +36,15 @@ async function limited(store, key, max) {
   await store.setJSON(key, r);
   return r.n > max;
 }
-const version = async store => (await store.get('session-version', { type: 'json' })) || 0;
-async function session(req, store, key) {
-  const [exp, ver, sig] = (req.headers.get('cookie')?.match(/(?:^|; )sbp=([^;]+)/)?.[1] || '').split('.');
-  return !!sig && same(sig, sign(`${exp}.${ver}`, key)) && Date.now() < +exp && +ver === await version(store);
+const version = async (store, name) => (await store.get(`session-version/${name}`, { type: 'json' })) || 0;
+const users = async store => (await store.get('users', { type: 'json' })) || [];
+const find = async (store, env, name) => name ? (await users(store)).find(u => u.name === name) : { name: '', role: 'admin', hash: env.ADMIN_PASSWORD_HASH };
+async function session(req, store, env) {
+  const [exp, ver, name, sig] = (req.headers.get('cookie')?.match(/(?:^|; )sbp=([^;]+)/)?.[1] || '').split('.');
+  if (!sig) return null;
+  const user = await find(store, env, name);
+  if (!user || !same(sig, sign(`${exp}.${ver}.${name}`, env.SESSION_SECRET + user.hash))) return null;
+  return Date.now() < +exp && +ver === await version(store, name) ? user : null;
 }
 const images = c => new Set(JSON.stringify(c).match(/\/api\/img\/[\w-]+/g) || []);
 
@@ -52,6 +57,7 @@ export async function handle(req, store, env, ip = 'local') {
     const c = await load(store);
     c.dishes = c.dishes.filter(x => x.published);
     c.events = c.events.filter(x => x.published);
+    c.promos = c.promos.filter(x => x.published);
     return json(c);
   }
   if (m === 'GET' && path.startsWith('img/')) {
@@ -68,24 +74,43 @@ export async function handle(req, store, env, ip = 'local') {
     return json({ ok: true });
   }
   if (!env.ADMIN_PASSWORD_HASH || !(env.SESSION_SECRET?.length >= 32)) return json({ error: 'Falta configurar ADMIN_PASSWORD_HASH y SESSION_SECRET (mínimo 32 caracteres) en Netlify.' }, 503);
-  const key = env.SESSION_SECRET + env.ADMIN_PASSWORD_HASH;
   if (m === 'POST' && path === 'login') {
     if (await limited(store, `rate/login-${who}`, 5)) return json({ error: 'Demasiados intentos. Espera 15 minutos.' }, 429);
-    const password = (await req.json().catch(() => null))?.password;
-    if (typeof password !== 'string' || password.length > 200 || !checkPassword(password, env.ADMIN_PASSWORD_HASH)) return json({ error: 'Contraseña incorrecta' }, 401);
+    const body = await req.json().catch(() => null), password = body?.password, name = String(body?.username || '').trim().toLowerCase();
+    const user = /^[a-z0-9_-]{0,30}$/.test(name) ? await find(store, env, name) : null;
+    if (typeof password !== 'string' || password.length > 200 || !user || !checkPassword(password, user.hash)) return json({ error: 'Usuario o contraseña incorrectos' }, 401);
     await store.delete(`rate/login-${who}`);
-    const data = `${Date.now() + 8 * 36e5}.${await version(store)}`;
-    return json({ ok: true }, 200, { 'set-cookie': `sbp=${data}.${sign(data, key)}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=28800${url.protocol === 'https:' ? '; Secure' : ''}` });
+    const data = `${Date.now() + 8 * 36e5}.${await version(store, name)}.${name}`;
+    return json({ ok: true }, 200, { 'set-cookie': `sbp=${data}.${sign(data, env.SESSION_SECRET + user.hash)}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=28800${url.protocol === 'https:' ? '; Secure' : ''}` });
   }
-  if (!(await session(req, store, key))) return json({ error: 'Inicia sesión' }, 401);
+  const me = await session(req, store, env);
+  if (!me) return json({ error: 'Inicia sesión' }, 401);
+  const admin = me.role === 'admin';
   if (m === 'POST' && path === 'logout') {
-    await store.setJSON('session-version', await version(store) + 1);
+    await store.setJSON(`session-version/${me.name}`, await version(store, me.name) + 1);
     return json({ ok: true }, 200, { 'set-cookie': 'sbp=; Path=/api; Max-Age=0' });
+  }
+  if (path.startsWith('users') || path.startsWith('msg/')) {
+    if (!admin) return json({ error: 'No tienes permiso' }, 403);
+    const list = await users(store);
+    if (m === 'POST' && path === 'users') {
+      const b = await req.json().catch(() => null), name = String(b?.name || '').trim().toLowerCase();
+      if (!/^[a-z0-9_-]{3,30}$/.test(name) || typeof b.password !== 'string' || b.password.length < 12 || b.password.length > 200) return json({ error: 'Usuario de 3 a 30 letras o números y contraseña de 12 caracteres o más.' }, 400);
+      const salt = randomBytes(16).toString('hex');
+      const next = [...list.filter(u => u.name !== name), { name, role: b.role === 'admin' ? 'admin' : 'editor', hash: `scrypt:${salt}:${scryptSync(b.password, salt, 64).toString('hex')}` }];
+      await store.setJSON('users', next);
+      return json({ users: next.map(({ name, role }) => ({ name, role })) });
+    }
+    if (m === 'DELETE' && path.startsWith('users/')) {
+      const next = list.filter(u => u.name !== path.slice(6));
+      await store.setJSON('users', next);
+      return json({ users: next.map(({ name, role }) => ({ name, role })) });
+    }
   }
   if (m === 'GET' && path === 'admin') {
     const { blobs } = await store.list({ prefix: 'msg/' });
     const messages = await Promise.all(blobs.map(b => b.key).sort().reverse().slice(0, 100).map(async id => ({ id, ...(await store.get(id, { type: 'json' })) })));
-    return json({ content: await load(store), items: ITEMS, messages });
+    return json({ content: await load(store), items: ITEMS, messages: admin ? messages : [], role: me.role, users: admin ? (await users(store)).map(({ name, role }) => ({ name, role })) : [] });
   }
   if (m === 'PUT' && path === 'admin') {
     const body = await req.json().catch(() => null), old = await load(store);

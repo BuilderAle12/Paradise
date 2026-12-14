@@ -28,6 +28,7 @@ try {
   if (!r.ok) throw 0;
   const c = await r.json(), i = c.info, v = c.visible, h = c.hero;
   document.title = c.seo.title;
+  if (c.background) document.body.insertAdjacentHTML('afterbegin', `<div id="backdrop" style="background-image:linear-gradient(#10182033,#10182033),url('${e(encodeURI(c.background).replace(/'/g, '%27'))}')"></div>`);
   $('meta[name=description]').content = c.seo.description;
   if (c.seo.favicon) $('link[rel=icon]').href = c.seo.favicon;
   const words = h.words.split(',').map(x => x.trim()).filter(Boolean);
@@ -36,7 +37,7 @@ try {
   const column = n => `<div>${photos.filter((_, k) => k % 2 === n).map(g => `<button class="shot" aria-label="Ampliar ${e(g.caption)}">${img(g.image, g.caption)}<span>${e(g.caption)}</span></button>`).join('')}</div>`;
   const social = ['instagram', 'facebook'].filter(k => i[k]).map(k => `<a class="btn" href="${e(i[k])}" target="_blank" rel="noopener">${k}</a>`).join(' ');
   $('#main').innerHTML =
-    `<section id="inicio" class="full">${h.video ? video(h.video) : ''}<div class="shade"></div><div><small class="blur">${e(h.eyebrow)}</small><h1 class="name">${e(h.title)}</h1>${words.length ? `<p class="role blur"><em id="role">${e(words[0])}</em> en un solo lugar.</p>` : ''}<p class="blur">${e(h.text)}</p><div class="actions blur">${link(h.button, h.link, 'solid')}${link(h.button2, h.link2, '')}</div></div><span class="scroll"></span></section>` +
+    `<section id="inicio" class="full">${h.video ? video(h.video) : h.image ? `<img class="cover" src="${e(h.image)}" alt="">` : ''}<div class="shade"></div><div><small class="blur">${e(h.eyebrow)}</small><h1 class="name">${e(h.title)}</h1>${words.length ? `<p class="role blur"><em id="role">${e(words[0])}</em> en un solo lugar.</p>` : ''}<p class="blur">${e(h.text)}</p><div class="actions blur">${link(h.button, h.link, 'solid')}${link(h.button2, h.link2, '')}</div></div><span class="scroll"></span></section>` +
     (v.about ? story('nosotros', 'Nuestra casa', c.about) : '') +
     (v.menu ? sec('gastronomia', head('Carta', c.menuTitle) + `<div class="actions" style="justify-content:start">${['', ...c.categories.map(x => x.name)].map(n => `<button class="btn" data-cat="${e(n)}" aria-pressed="${!n}">${e(n || 'Todo')}</button>`).join('')}</div><div class="bento">${c.dishes.map(d => `<article class="dish" data-c="${e(d.category)}">${img(d.image, d.name)}<div><h3>${e(d.name)}</h3><p>${e(d.description)}</p><strong>${e(d.price)}</strong></div></article>`).join('')}</div>${c.dishes.length ? '' : '<p>Carta disponible próximamente.</p>'}`) : '') +
     (v.sports ? story('deportes', 'En vivo', c.sports) : '') +

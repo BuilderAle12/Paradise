@@ -1,6 +1,6 @@
 # SPORT BAR PARADISE
 
-Adaptación de la plantilla Bistro (Zerotheme). Conserva su CSS base e imágenes (temporales: sustitúyelas por fotos del local).
+Adaptación de la plantilla Bistro (Zerotheme). El panel conserva su CSS base; la web usa `design.css`. Conserva sus imágenes (temporales: sustitúyelas por fotos del local).
 
 ## GitHub
 Crea un repositorio **privado** (la licencia prohíbe redistribuir la plantilla) y sube el contenido de esta carpeta.

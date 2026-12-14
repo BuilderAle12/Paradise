@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
-const PAGES = { '': ['Resumen', []], contenido: ['Contenido', ['brand', 'background', 'hero', 'about', 'sports', 'menuTitle']], gastronomia: ['Gastronomía', ['categories', 'dishes']], galeria: ['Galería', ['gallery']], eventos: ['Eventos', ['events']], contacto: ['Contacto', ['info']], configuracion: ['Configuración', ['seo', 'visible']] };
-const NAMES = { background: 'Imagen de fondo de la web', eyebrow: 'Antetítulo', words: 'Palabras rotativas (separadas por comas)', video: 'Video de fondo (enlace .m3u8 o .mp4)', brand: 'Nombre comercial', hero: 'Portada', about: 'Nosotros', sports: 'Deportes', menuTitle: 'Título de gastronomía', categories: 'Categorías', category: 'Categoría', dishes: 'Platillos', gallery: 'Fotografías', events: 'Eventos', info: 'Información del negocio', seo: 'SEO y favicon', visible: 'Secciones visibles', title: 'Título', text: 'Texto', image: 'Imagen', button: 'Botón 1', link: 'Enlace 1', button2: 'Botón 2', link2: 'Enlace 2', name: 'Nombre', description: 'Descripción', price: 'Precio', published: 'Publicado', caption: 'Descripción', date: 'Fecha', address: 'Dirección', hours: 'Horarios', phone: 'Teléfono', email: 'Correo', favicon: 'Favicon', menu: 'Gastronomía', contact: 'Contacto' };
-let data, items, messages, dirty = false;
+const PAGES = { promociones: ['Promociones', ['promos']], instalaciones: ['Instalaciones', ['facilities']], usuarios: ['Usuarios', []], '': ['Resumen', []], contenido: ['Contenido', ['brand', 'background', 'hero', 'about', 'sports', 'menuTitle']], gastronomia: ['Gastronomía', ['categories', 'dishes']], galeria: ['Galería', ['gallery']], eventos: ['Eventos', ['events']], contacto: ['Contacto', ['info']], configuracion: ['Configuración', ['seo', 'visible']] };
+const NAMES = { promos: 'Promociones', facilities: 'Instalaciones', whatsapp: 'WhatsApp (con código de país, solo números)', background: 'Imagen de fondo de la web', eyebrow: 'Antetítulo', words: 'Palabras rotativas (separadas por comas)', video: 'Video de fondo (enlace .m3u8 o .mp4)', brand: 'Nombre comercial', hero: 'Portada', about: 'Nosotros', sports: 'Deportes', menuTitle: 'Título de gastronomía', categories: 'Categorías', category: 'Categoría', dishes: 'Platillos', gallery: 'Fotografías', events: 'Eventos', info: 'Información del negocio', seo: 'SEO y favicon', visible: 'Secciones visibles', title: 'Título', text: 'Texto', image: 'Imagen', button: 'Botón 1', link: 'Enlace 1', button2: 'Botón 2', link2: 'Enlace 2', name: 'Nombre', description: 'Descripción', price: 'Precio', published: 'Publicado', caption: 'Descripción', date: 'Fecha', address: 'Dirección', hours: 'Horarios', phone: 'Teléfono', email: 'Correo', favicon: 'Favicon', menu: 'Gastronomía', contact: 'Contacto' };
+let data, items, messages, role, users, dirty = false;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const note = t => $('#note').textContent = $('#state').textContent = t;
 const change = () => { dirty = true; note('Cambios sin guardar'); };
@@ -54,23 +54,30 @@ function group(key) {
 }
 function render() {
   const part = location.pathname.split('/')[2] || '', slug = PAGES[part] ? part : '', [title, keys] = PAGES[slug];
-  $('aside nav').replaceChildren(...Object.entries(PAGES).map(([s, [t]]) => el('a', { href: '/dashboard' + (s && '/' + s), textContent: t, ariaCurrent: s === slug ? 'page' : null, onclick: ev => { ev.preventDefault(); history.pushState(null, '', ev.target.href); render(); } })));
+  $('aside nav').replaceChildren(...Object.entries(PAGES).sort((x, y) => !!x[0] - !!y[0]).filter(([s]) => role === 'admin' || s !== 'usuarios').map(([s, [t]]) => el('a', { href: '/dashboard' + (s && '/' + s), textContent: t, ariaCurrent: s === slug ? 'page' : null, onclick: ev => { ev.preventDefault(); history.pushState(null, '', ev.target.href); render(); } })));
   $('#bar h1').textContent = title;
   $('#save').hidden = !keys.length;
   const out = keys.map(group);
-  if (!keys.length) out.push(el('div', { className: 'grid' }, ...[['Platillos', data.dishes], ['Fotografías', data.gallery], ['Eventos', data.events], ['Mensajes', messages]].map(([t, a]) => el('div', { className: 'card' }, el('h2', { textContent: a.length }), t))));
+  if (!slug) out.push(el('div', { className: 'grid' }, ...[['Platillos', data.dishes], ['Fotografías', data.gallery], ['Eventos', data.events], ['Promociones', data.promos], ['Mensajes', messages]].map(([t, a]) => el('div', { className: 'card' }, el('h2', { textContent: a.length }), t))));
   if (slug === 'contacto') out.push(el('h2', { textContent: 'Mensajes recibidos' }), ...messages.map(m => el('div', { className: 'card' }, el('p', { textContent: `${m.name} (${m.email}) ${m.date.slice(0, 10)}` }), el('p', { textContent: m.message }),
     button('Eliminar mensaje', async () => { if (!confirm('¿Eliminar este mensaje?')) return; try { await api(m.id, { method: 'DELETE' }); messages.splice(messages.indexOf(m), 1); render(); note('Mensaje eliminado'); } catch (e) { note(e.message); } }))));
+  if (slug === 'usuarios' && role === 'admin') {
+    const form = el('form', { className: 'card' }, el('label', {}, 'Usuario', el('input', { name: 'name', required: true })), el('label', {}, 'Contraseña (12 o más)', el('input', { name: 'password', type: 'password', required: true, minLength: 12 })),
+      el('label', {}, 'Permiso', el('select', { name: 'role' }, el('option', { value: 'editor', textContent: 'Editor: solo contenido' }), el('option', { value: 'admin', textContent: 'Administrador: todo' }))), el('button', { className: 'btn', textContent: 'Guardar usuario' }));
+    const send = async (path, opt, done) => { try { users = (await api(path, opt)).users; render(); note(done); } catch (e) { note(e.message); } };
+    form.onsubmit = ev => { ev.preventDefault(); send('users', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))) }, 'Usuario guardado'); };
+    out.push(form, ...users.map(u => el('div', { className: 'card' }, `${u.name} (${u.role}) `, button('Eliminar usuario', () => confirm(`¿Eliminar a ${u.name}?`) && send('users/' + u.name, { method: 'DELETE' }, 'Usuario eliminado')))));
+  }
   $('#fields').replaceChildren(...out);
 }
 async function start() {
-  try { ({ content: data, items, messages } = await api('admin')); show(true); note(''); render(); }
+  try { ({ content: data, items, messages, role, users } = await api('admin')); show(true); note(''); render(); }
   catch (e) { show(false); note(e.message); }
 }
 $('#login').onsubmit = async ev => {
   ev.preventDefault();
   try {
-    await api('login', { method: 'POST', body: JSON.stringify({ password: ev.target.password.value }) });
+    await api('login', { method: 'POST', body: JSON.stringify({ username: ev.target.username.value, password: ev.target.password.value }) });
     ev.target.reset();
     if (dirty) { show(true); note('Sesión iniciada. Guarda tus cambios.'); } else await start();
   } catch (e) { note(e.message); }

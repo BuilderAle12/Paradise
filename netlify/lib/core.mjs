@@ -4,14 +4,14 @@ export const DEFAULTS = {
   version: 0, brand: 'SPORT BAR PARADISE',
   hero: { eyebrow: 'Restaurante y sport bar', words: 'Comida, Deporte, Ambiente', video: 'https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8', title: 'SPORT BAR PARADISE', text: 'Buena comida y el mejor ambiente deportivo.', image: '/images/hero.webp', button: 'Ver gastronomía', link: '#gastronomia', button2: 'Próximos eventos', link2: '#eventos' },
   about: { title: 'Nosotros', text: 'Escribe aquí la historia del establecimiento.', image: '/images/room.webp' },
-  menuTitle: 'Gastronomía',
+  menuTitle: 'Gastronomía', background: '/images/fondo.jpg',
   sports: { title: 'Experiencia deportiva', text: 'Describe las transmisiones, espacios y servicios disponibles.', image: '/images/room.webp' },
   categories: [], dishes: [], gallery: [], events: [],
   info: { address: '', hours: '', phone: '', email: '', instagram: '', facebook: '' },
   seo: { title: 'SPORT BAR PARADISE', description: 'Restaurante y sport bar.', favicon: '' },
   visible: { about: true, menu: true, sports: true, events: true, gallery: true, contact: true }
 };
-const URLS = ['video', 'image', 'favicon', 'link', 'link2', 'instagram', 'facebook'];
+const URLS = ['background', 'video', 'image', 'favicon', 'link', 'link2', 'instagram', 'facebook'];
 function clean(v, t, key) {
   if (Array.isArray(t)) return (Array.isArray(v) ? v : []).slice(0, 200).map(x => clean(x, ITEMS[key], key));
   if (t && typeof t === 'object') return Object.fromEntries(Object.keys(t).map(k => [k, clean(v?.[k], t[k], k)]));

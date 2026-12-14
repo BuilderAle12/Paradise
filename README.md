@@ -23,6 +23,12 @@ Platillos y eventos solo aparecen si marcas **Publicado**. La sesión dura 8 hor
 ## Desarrollo
 `npm install`, copia `.env.example` a `.env` y ejecuta `npx netlify dev`. Pruebas: `npm test`.
 
+## Usuarios
+El propietario entra sin usuario. En `/dashboard/usuarios` crea editores (solo contenido) o administradores. Se guardan en Blobs con contraseña cifrada (`users`).
+
+## Usuarios
+El propietario entra sin usuario. En `/dashboard/usuarios` crea editores (solo contenido) o administradores. Se guardan en Blobs con contraseña cifrada (`users`).
+
 ## Limitaciones
 - Las etiquetas Open Graph son fijas en `public/index.html`; las vistas previas en redes no reflejan cambios del panel.
 - Los colores son los de la marca y no se cambian desde el panel.

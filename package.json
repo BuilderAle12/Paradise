@@ -1,13 +1,3 @@
-{
-  "name": "sport-bar-paradise",
-  "version": "2.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "test": "node --test tests/api.test.js",
-    "gen:hash": "node scripts/gen-hash.mjs",
-    "gen:secret": "node scripts/gen-secret.mjs"
-  },
-  "dependencies": { "@netlify/blobs": "^8.1.0" },
-  "engines": { "node": ">=20" }
-}
+{ "name": "sport-bar-paradise", "private": true, "type": "module",
+  "scripts": { "build": "node scripts/build.mjs", "test": "node test/api.test.mjs", "hash": "node scripts/hash.mjs" },
+  "dependencies": { "@netlify/blobs": "^10.0.0" } }

@@ -1,0 +1,20 @@
+Zerotheme License
+
+Copyright (c) 2026 Zerotheme (zerotheme.com)
+
+You may use, copy and modify this template for personal and commercial
+projects, including websites you build for clients, without paying a fee.
+
+A credit link to zerotheme.com in the footer is appreciated but optional.
+
+You may not sell, sublicense or redistribute this template itself, modified
+or not, as a template, theme or part of a template collection, on any
+marketplace or website.
+
+Fonts are loaded from Google Fonts under their own open licenses.
+
+THE TEMPLATE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE USE OF THE TEMPLATE.
+
+Full text: https://zerotheme.com/license/

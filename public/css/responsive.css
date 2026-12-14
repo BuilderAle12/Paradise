@@ -1,9 +1,0 @@
-@media (max-width:36rem){
-  .site-header .bar{gap:1rem}
-  .logo{letter-spacing:.14em;font-size:.82rem}
-  .site-header nav{gap:1.1rem;font-size:.88rem}
-  .grid2{grid-template-columns:1fr}
-  .tabs .btn{padding:.5rem .7rem;font-size:.85rem}
-  .a-head .btn{padding:.5rem 1rem}
-  .status{font-size:.82rem}
-}

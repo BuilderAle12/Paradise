@@ -36,3 +36,6 @@ dialog{background:var(--bg);border:1px solid var(--stroke);border-radius:20px;ma
 @keyframes down{from{transform:translateY(-100%)}to{transform:translateY(200%)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:850px){#toggle{display:block}#links{display:none;position:absolute;top:66px;left:12px;right:12px;flex-direction:column;background:var(--bg);border:1px solid var(--stroke);border-radius:24px;padding:10px}#links.open{display:flex}.dish,.dish:nth-child(n){grid-column:1/-1;min-height:280px}.cols{margin-top:-20vh}.entry{flex-wrap:wrap;border-radius:32px}.entry time{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#backdrop{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+html{background:var(--bg)}body{background:transparent}
+.full .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

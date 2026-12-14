@@ -1,0 +1,38 @@
+:root{--bg:#101820;--text:#F4F5F6;--accent:#F05A28;--stroke:#F4F5F622}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:300 16px/1.6 Inter,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%}[hidden]{display:none!important}
+h1,h2,h3,em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;line-height:1;margin:0 0 16px}
+h1{font-size:clamp(3.5rem,11vw,8rem);line-height:.9}h2{font-size:clamp(2.6rem,6vw,4.5rem)}h3{font-size:1.8rem}
+small{text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;opacity:.7}
+#loader{position:fixed;inset:0;z-index:99;background:var(--bg)}#loader>*{position:absolute}#loader small{top:24px;left:24px}
+#loader em{top:42%;width:100%;text-align:center;font-size:clamp(2.5rem,8vw,5rem);animation:in .4s}
+#loader b{right:24px;bottom:24px;font:italic 400 clamp(4rem,14vw,9rem)/1 'Instrument Serif';font-variant-numeric:tabular-nums}
+#bar{left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);box-shadow:0 0 8px var(--accent)}
+header{position:fixed;top:12px;left:0;right:0;z-index:20;display:flex;justify-content:center;padding:0 12px}
+.pill{display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--stroke);border-radius:40px;background:#101820d9;backdrop-filter:blur(12px)}
+#links{display:flex}#links a{padding:8px 14px;border-radius:30px;font-size:.85rem}#links a:hover{background:var(--stroke)}
+.ring{position:relative;border:2px solid var(--accent);border-radius:50%}.logo{width:40px;height:40px;display:grid;place-items:center;font:italic 15px 'Instrument Serif';transition:.3s}.logo:hover{transform:scale(1.1) rotate(8deg)}
+button{font:inherit;color:inherit;cursor:pointer}#toggle{display:none;background:none;border:0;padding:10px 16px}
+.btn{display:inline-block;padding:13px 28px;border-radius:40px;border:2px solid var(--stroke);background:var(--bg);font-size:.9rem;transition:.25s}
+.btn:hover,.btn[aria-pressed=true]{border-color:var(--accent);transform:scale(1.05)}.btn.solid{background:var(--text);color:var(--bg)}.btn.solid:hover{background:var(--bg);color:var(--text)}
+.full{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:100px 20px 120px}
+.full video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(#10182080,#10182066 60%,#101820)}
+.full>div:not(.shade){position:relative;max-width:1000px;min-width:0;width:100%}.role em{font-size:1.5em;display:inline-block;animation:in .4s ease-out}
+.actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.scroll{position:absolute;bottom:20px;left:50%;width:1px;height:44px;background:var(--stroke);overflow:hidden}.scroll::after{content:"";position:absolute;inset:0;background:var(--accent);animation:down 1.5s ease-in-out infinite}
+.sec{max-width:1200px;margin:auto;padding:80px 24px}.sec>small::before{content:"";display:inline-block;width:32px;height:1px;background:var(--accent);margin-right:12px;vertical-align:middle}
+.pre{white-space:pre-line}.two{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:center}.two img{width:100%;border-radius:24px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:28px}.dish{grid-column:span 5;position:relative;min-height:340px;border-radius:24px;overflow:hidden;border:1px solid var(--stroke);background:#F4F5F60d;display:flex;align-items:flex-end;padding:24px}
+.dish:nth-child(4n+1),.dish:nth-child(4n){grid-column:span 7}.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}.dish:hover img{transform:scale(1.05)}
+.dish::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#101820 1px,transparent 1px) 0 0/4px 4px,linear-gradient(transparent 30%,#101820ee)}.dish div{position:relative;z-index:1}
+.entry{display:flex;align-items:center;gap:20px;padding:14px 24px 14px 14px;margin:14px 0;border:1px solid var(--stroke);border-radius:80px;transition:.3s}.entry:hover{background:#F4F5F60f}.entry img{width:96px;height:96px;border-radius:50%;object-fit:cover}.entry h3{margin:0}.entry p{margin:0}.entry time{margin-left:auto;white-space:nowrap}
+.play{position:relative}.center{text-align:center;min-height:100vh;display:grid;place-content:center;padding:24px}
+.cols{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,14vw,200px);max-width:1000px;margin:-30vh auto 0;padding:0 16px}
+.cols button{display:block;width:100%;max-width:320px;margin:0 auto 60px;padding:0;border:0;background:none;rotate:-4deg}.cols div+div button{rotate:4deg;justify-self:end}.cols img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;display:block}
+.marquee{white-space:nowrap;display:flex;width:max-content;font:italic clamp(3rem,9vw,7rem) 'Instrument Serif';position:relative}
+.end{position:relative;overflow:hidden;padding:80px 0 32px}.end video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleY(-1)}.end .shade{background:#101820d0}.end .sec{position:relative}
+input,textarea{display:block;width:100%;padding:13px;margin:6px 0 14px;border-radius:14px;border:1px solid var(--stroke);background:#101820cc;color:inherit;font:inherit}.hp{position:absolute;left:-9999px}
+dialog{background:var(--bg);border:1px solid var(--stroke);border-radius:20px;max-width:94vw;text-align:center}dialog img{max-height:75vh}
+@keyframes down{from{transform:translateY(-100%)}to{transform:translateY(200%)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:850px){#toggle{display:block}#links{display:none;position:absolute;top:66px;left:12px;right:12px;flex-direction:column;background:var(--bg);border:1px solid var(--stroke);border-radius:24px;padding:10px}#links.open{display:flex}.dish,.dish:nth-child(n){grid-column:1/-1;min-height:280px}.cols{margin-top:-20vh}.entry{flex-wrap:wrap;border-radius:32px}.entry time{margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

@@ -2,7 +2,7 @@ import { createHmac, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto
 export const ITEMS = { categories: { name: '' }, dishes: { name: '', category: '', description: '', price: '', image: '', published: false }, gallery: { image: '', caption: '' }, events: { title: '', date: '', description: '', image: '', published: false } };
 export const DEFAULTS = {
   version: 0, brand: 'SPORT BAR PARADISE',
-  hero: { title: 'SPORT BAR PARADISE', text: 'Buena comida y el mejor ambiente deportivo.', image: '/images/hero.webp', button: 'Ver gastronomía', link: '#gastronomia', button2: 'Próximos eventos', link2: '#eventos' },
+  hero: { eyebrow: 'Restaurante y sport bar', words: 'Comida, Deporte, Ambiente', video: 'https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8', title: 'SPORT BAR PARADISE', text: 'Buena comida y el mejor ambiente deportivo.', image: '/images/hero.webp', button: 'Ver gastronomía', link: '#gastronomia', button2: 'Próximos eventos', link2: '#eventos' },
   about: { title: 'Nosotros', text: 'Escribe aquí la historia del establecimiento.', image: '/images/room.webp' },
   menuTitle: 'Gastronomía',
   sports: { title: 'Experiencia deportiva', text: 'Describe las transmisiones, espacios y servicios disponibles.', image: '/images/room.webp' },
@@ -11,7 +11,7 @@ export const DEFAULTS = {
   seo: { title: 'SPORT BAR PARADISE', description: 'Restaurante y sport bar.', favicon: '' },
   visible: { about: true, menu: true, sports: true, events: true, gallery: true, contact: true }
 };
-const URLS = ['image', 'favicon', 'link', 'link2', 'instagram', 'facebook'];
+const URLS = ['video', 'image', 'favicon', 'link', 'link2', 'instagram', 'facebook'];
 function clean(v, t, key) {
   if (Array.isArray(t)) return (Array.isArray(v) ? v : []).slice(0, 200).map(x => clean(x, ITEMS[key], key));
   if (t && typeof t === 'object') return Object.fromEntries(Object.keys(t).map(k => [k, clean(v?.[k], t[k], k)]));
@@ -21,7 +21,7 @@ function clean(v, t, key) {
   return URLS.includes(key) && !/^($|https:\/\/|\/(?!\/)|#|tel:|mailto:)/.test(s) ? '' : s;
 }
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'cache-control': 'no-store', ...headers } });
-const load = async store => (await store.get('content', { type: 'json' })) || structuredClone(DEFAULTS);
+const load = async store => { const s = await store.get('content', { type: 'json' }); const d = structuredClone(DEFAULTS); return s ? { ...d, ...s, hero: { ...d.hero, ...s.hero } } : d; };
 const sign = (s, key) => createHmac('sha256', key).update(s).digest('base64url');
 const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 function checkPassword(password, stored) {

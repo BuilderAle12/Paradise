@@ -74,6 +74,19 @@ if (form) form.onsubmit = async ev => {
   } catch { out.textContent = 'No se pudo enviar. Inténtalo de nuevo.'; }
   btn.disabled = false;
 };
+addEventListener('keydown', ev => { if (ev.key === 'Escape') menu(false); });
+addEventListener('click', ev => { if (!ev.target.closest('header')) menu(false); if (ev.target === $('dialog')) $('dialog').close(); });
+const onScroll = () => {
+  $('#progress').style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  $('#top').classList.toggle('on', scrollY > innerHeight);
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+document.querySelectorAll('#links a, #tabs a').forEach(a => a.hidden = !document.getElementById(a.hash.slice(1)));
+const spy = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) document.querySelectorAll('#links a, #tabs a').forEach(a => a.hash === '#' + x.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section[id], #contacto').forEach(x => spy.observe(x));
 await loaded;
 $('#loader').remove();
 if (window.gsap && window.ScrollTrigger && !calm) {
